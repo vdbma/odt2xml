@@ -1,16 +1,15 @@
 import os
-import subprocess
-from zipfile import ZipFile
-from pathlib import Path
-import typing
-import tempfile
 import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+from zipfile import ZipFile
 
 
 def odt2xml(
     odtfile: Path,
     output_dir: Path,
-    passed_extraction_dir_name: typing.Optional[str] = None,
+    passed_extraction_dir_name: str | None = None,
     *,
     verbose: bool = False,
 ) -> None:
@@ -29,11 +28,12 @@ def odt2xml(
 
     for root, _dirs, files in os.walk(extraction_dir_name):
         for file in files:
-            if file.endswith((".xml")):
+            if file.endswith(".xml"):
                 linted_xml = subprocess.run(
-                    f"xmllint --format {Path(root)/file} --output {Path(root)/file}".split(
+                    f"xmllint --format {Path(root) / file} --output {Path(root) / file}".split(
                         " "
                     ),
+                    check=True,
                 )
                 if linted_xml.returncode:
                     raise RuntimeError(
@@ -63,11 +63,12 @@ def xml2odt(xml_files_root: Path, odtfile: Path, verbose: bool = False) -> None:
                 )
             for file in files:
                 filepath = Path(root) / file
-                if file.endswith((".xml")):
+                if file.endswith(".xml"):
                     linted_xml = subprocess.run(
-                        f"xmllint --noblanks {Path(root)/file}".split(" "),
+                        f"xmllint --noblanks {Path(root) / file}".split(" "),
                         capture_output=True,
                         text=True,
+                        check=True,
                     )
                     if linted_xml.returncode:
                         raise RuntimeError(

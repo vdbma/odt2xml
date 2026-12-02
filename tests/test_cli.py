@@ -1,5 +1,6 @@
-from odt2xml.cli import main
 import pytest
+
+from odt2xml.cli import main
 
 
 def test_WAI(capsys, tmp_path):
