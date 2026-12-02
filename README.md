@@ -73,7 +73,9 @@ I strongly recommend using `verbose: true` to see what is happening.
 See an example at (https://github.com/vdbma/test_libreoffice2git).
 
 After pulling you can recompress all documents with:
-
+```
+$ odt2xml-recompress-all
+```
 
 
 ## Based on
