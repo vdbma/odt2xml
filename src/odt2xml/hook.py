@@ -50,7 +50,7 @@ def recompress_all() -> int:
     for odt_file_dir in odt_files_dirs:
         xml2odt(odt_file_dir, Path(odt_file_dir.stem), verbose=True)
 
-        print(f"Recompressed and staged: {odt_file_dir.stem}")
+        print(f"Recompressed: {odt_file_dir.stem}")
 
     return 0
 
