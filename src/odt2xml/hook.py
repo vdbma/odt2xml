@@ -8,6 +8,12 @@ from odt2xml.convert import odt2xml, xml2odt
 
 ONE_HUNDRED_KB = 1024 * 100
 
+ENV = os.environ.copy()
+ENV["GIT_TERMINAL_PROMPT"] = "0"
+ENV["GIT_PAGER"] = "cat"
+ENV["GIT_EDITOR"] = "true"
+ENV["GIT_OPTIONAL_LOCKS"] = "0"
+
 
 def main() -> int:
     repo = Repo(".", search_parent_directories=True)
@@ -27,15 +33,16 @@ def main() -> int:
                 str(relative_path.parent).endswith("Pictures")
                 and os.path.getsize(relative_path) > ONE_HUNDRED_KB
             ):
-                subprocess.run(f"git lfs track {relative_path}".split(" "), check=True)
-                subprocess.run(f"git add {root}/.gitattributes".split(" "), check=True)
-            subprocess.run(f"git add {relative_path}".split(" "), check=True)
-        print("GIT_INDEX_FILE:", os.environ.get("GIT_INDEX_FILE"))
+                subprocess.run(
+                    f"git lfs track {relative_path}".split(" "), check=True, env=ENV
+                )
+                subprocess.run(
+                    f"git add {root}/.gitattributes".split(" "), check=True, env=ENV
+                )
+            subprocess.run(f"git add {relative_path}".split(" "), check=True, env=ENV)
 
-        subprocess.run(["git", "status", "--short"], check=True)
-        subprocess.run(["git", "diff", "--cached", "--name-status"], check=True)
         print(f"Extracted and staged: {odt_file.name}")
-
+    print("ODT2XML HOOK FINISHED", flush=True)
     return 0
 
 
