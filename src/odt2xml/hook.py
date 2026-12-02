@@ -28,11 +28,12 @@ def main() -> int:
                 and os.path.getsize(relative_path) > ONE_HUNDRED_KB
             ):
                 subprocess.run(f"git lfs track {relative_path}".split(" "), check=True)
-                subprocess.run(f"git add {relative_path}".split(" "), check=True)
                 subprocess.run(f"git add {root}/.gitattributes".split(" "), check=True)
-            else:
-                subprocess.run(f"git add {relative_path}".split(" "), check=True)
+            subprocess.run(f"git add {relative_path}".split(" "), check=True)
+        print("GIT_INDEX_FILE:", os.environ.get("GIT_INDEX_FILE"))
 
+        subprocess.run(["git", "status", "--short"], check=True)
+        subprocess.run(["git", "diff", "--cached", "--name-status"], check=True)
         print(f"Extracted and staged: {odt_file.name}")
 
     return 0
