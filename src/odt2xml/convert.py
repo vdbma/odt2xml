@@ -12,7 +12,7 @@ def odt2xml(
     passed_extraction_dir_name: str | None = None,
     *,
     verbose: bool = False,
-) -> None:
+) -> list[Path]:
     if passed_extraction_dir_name is None:
         extraction_dir_name = output_dir / (odtfile.name + ".extracted")
     else:
@@ -25,9 +25,11 @@ def odt2xml(
 
     with ZipFile(odtfile, "r") as myzip:
         myzip.extractall(path=extraction_dir_name)
+    path_list = []
 
     for root, _dirs, files in os.walk(extraction_dir_name):
         for file in files:
+            path_list.append(Path(root) / file)
             if file.endswith(".xml"):
                 linted_xml = subprocess.run(
                     f"xmllint --format {Path(root) / file} --output {Path(root) / file}".split(
@@ -41,6 +43,7 @@ def odt2xml(
                     )
     if verbose:
         print("Extraction done!")
+    return path_list
 
 
 def xml2odt(xml_files_root: Path, odtfile: Path, verbose: bool = False) -> None:

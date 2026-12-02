@@ -7,7 +7,10 @@ from odt2xml.convert import odt2xml
 
 def main() -> int:
     repo = Repo(".", search_parent_directories=True)
-    root = Path(repo.working_tree_dir)
+    if repo.working_tree_dir is not None:
+        root = Path(repo.working_tree_dir)
+    else:
+        return 1
 
     odt_files = [path for path in root.rglob("*.odt")]
 
