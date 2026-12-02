@@ -37,7 +37,7 @@ jobs:
 
     - name: Type checking
       shell: bash
-      run: uv check
+      run: uv check --preview-features check-command
 
     - name: Run pytest
       shell: bash
