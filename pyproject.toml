@@ -14,6 +14,7 @@ dependencies = [
 [project.scripts]
 odt2xml = "odt2xml.cli:main"
 odt2xml-pre-commit = "odt2xml.hook:main"
+odt2xml-recompress-all = "odt2xml.hook:recompress_all"
 
 [build-system]
 requires = ["setuptools>=80", "setuptools-scm>=8"]

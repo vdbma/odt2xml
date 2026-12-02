@@ -4,7 +4,7 @@ from pathlib import Path
 
 from git import Repo
 
-from odt2xml.convert import odt2xml
+from odt2xml.convert import odt2xml, xml2odt
 
 ONE_HUNDRED_KB = 1024 * 100
 
@@ -34,6 +34,23 @@ def main() -> int:
                 subprocess.run(f"git add {relative_path}".split(" "), check=True)
 
         print(f"Extracted and staged: {odt_file.name}")
+
+    return 0
+
+
+def recompress_all() -> int:
+    repo = Repo(".", search_parent_directories=True)
+    if repo.working_tree_dir is not None:
+        root = Path(repo.working_tree_dir)
+    else:
+        return 1
+
+    odt_files_dirs = [path for path in root.rglob("*.extracted") if os.path.isdir(path)]
+
+    for odt_file_dir in odt_files_dirs:
+        xml2odt(odt_file_dir, Path(odt_file_dir.stem), verbose=True)
+
+        print(f"Recompressed and staged: {odt_file_dir.stem}")
 
     return 0
 

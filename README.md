@@ -2,9 +2,23 @@
 
 This package converts odt file to human readable xml files and vice versa.
 
-## Usage
+
+## Installation
+With pip
 ```
-$ uv run odt2xml -h
+pip install odt2xml
+```
+
+or with uv (recommended)
+
+```
+uv tool install odt2xml
+```
+
+## Usage
+
+```
+$ uvx odt2xml -h
 usage: odt2xml [-h] (-x | -z) [-v] -f ODT_FILE [DIRECTORY]
 
 Extract and compress odt files to and from xml
@@ -56,7 +70,11 @@ When running, it will extract all odt files in the repo and add the extracted co
 
 I strongly recommend using `verbose: true` to see what is happening.
 
-See an example at [https://github.com/vdbma/test_libreoffice2git].
+See an example at (https://github.com/vdbma/test_libreoffice2git).
+
+After pulling you can recompress all documents with:
+
+
 
 ## Based on
 This is loosely based on https://github.com/timwiel/libreoffice2git
