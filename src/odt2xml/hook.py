@@ -18,6 +18,7 @@ def main() -> int:
 
         if extracted_dir.is_dir():
             relative_path = extracted_dir.relative_to(root)
+            print(f"{relative_path = }")
             repo.index.add([str(relative_path)])
 
             print(f"Extracted and staged: {odt_file.name}")
