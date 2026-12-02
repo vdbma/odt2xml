@@ -16,7 +16,7 @@ def main() -> int:
     odt_files = [path for path in root.rglob("*.odt")]
 
     for odt_file in odt_files:
-        created_files = odt2xml(odt_file, odt_file.parent)
+        created_files = odt2xml(odt_file, odt_file.parent, verbose=True)
 
         for file in created_files:
             relative_path = file.relative_to(root)
