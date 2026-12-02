@@ -1,0 +1,40 @@
+# This workflow will install Python dependencies, run tests and lint with a single version of Python
+# For more information see: https://help.github.com/actions/language-and-framework-guides/using-python-with-github-actions
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  tests:
+    strategy:
+      matrix:
+        os:
+        - ubuntu-latest
+        python-version:
+        - '3.15'
+
+    name: ${{ matrix.os }}-py${{ matrix.python-version }} ${{ matrix.label }}
+    runs-on: ${{ matrix.os }}
+
+    steps:
+    - uses: actions/checkout@v2
+
+    - name: Install system dependencies
+      run: sudo apt-get update && sudo apt-get install -y xclip xvfb
+
+    - name: Set up python
+      uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+      with:
+        python-version: ${{ matrix.python-version }}
+
+    - name: Install with dependencies
+      run: uv sync
+
+    - name: Run pytest
+      shell: bash
+      run: uv run pytest --color=yes
