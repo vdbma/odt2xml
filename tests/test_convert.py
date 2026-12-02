@@ -1,10 +1,10 @@
-from odt2xml.convert import odt2xml, xml2odt
-
-import os
-import filecmp
-from pathlib import Path
 import difflib
+import filecmp
+import os
 import sys
+from pathlib import Path
+
+from odt2xml.convert import odt2xml, xml2odt
 
 TEST_DIR = Path("tests/")
 
@@ -27,55 +27,53 @@ class dircmp(filecmp.dircmp):
 
 
 def is_same(dir1, dir2):
-    """
-    Compare two directory trees content.
-    Return False if they differ, True is they are the same.
-    """
     compared = dircmp(dir1, dir2)
-    if (
-        compared.left_only
-        or compared.right_only
-        or compared.diff_files
-        or compared.funny_files
-    ):
-        print(
-            f"Difference found in {dir1}:\n{os.listdir(dir1)}\n\nand {dir2}:\n{os.listdir(dir2)}"
-        )
+
+    if compared.left_only or compared.right_only or compared.funny_files:
+        print(f"Entries differ between {dir1} and {dir2}")
+        print("Left only:", compared.left_only)
+        print("Right only:", compared.right_only)
+        print("Funny files:", compared.funny_files)
         return False
-    for subdir in compared.common_dirs:
-        if not is_same(os.path.join(dir1, subdir), os.path.join(dir2, subdir)):
-            print(
-                f"Difference found in {os.path.join(dir1, subdir)} and {os.path.join(dir2, subdir)}"
+
+    for filename in compared.diff_files:
+        file1 = os.path.join(dir1, filename)
+        file2 = os.path.join(dir2, filename)
+
+        print(f"\n=============== Diff of {filename} ===============")
+
+        with (
+            open(file1, "r", encoding="utf-8") as f1,
+            open(file2, "r", encoding="utf-8") as f2,
+        ):
+            sys.stdout.writelines(
+                difflib.unified_diff(
+                    f1.readlines(),
+                    f2.readlines(),
+                    fromfile=file1,
+                    tofile=file2,
+                )
             )
-            for filename in os.listdir(os.path.join(dir1, subdir)):
-                print(f"\n=============== Diff of {filename} ===============")
-                file1 = os.path.join(dir1, subdir, filename)
-                file2 = os.path.join(dir2, subdir, filename)
-                with (
-                    open(file1, "r", encoding="utf-8") as f1,
-                    open(file2, "r", encoding="utf-8") as f2,
-                ):
-                    lines1 = f1.readlines()
-                    lines2 = f2.readlines()
 
-                if os.path.isfile(file1) and os.path.isfile(file2):
-                    sys.stdout.writelines(
-                        difflib.unified_diff(
-                            lines1,
-                            lines2,
-                            fromfile=file1,
-                            tofile=file2,
-                            color=True,  # ty: ignore[unknown-argument]
-                        )
-                    )
-                print("==================================================")
+        print("==================================================")
 
-            return False
-    return True
+    same = not compared.diff_files
+
+    for subdir in compared.common_dirs:
+        if not is_same(
+            os.path.join(dir1, subdir),
+            os.path.join(dir2, subdir),
+        ):
+            same = False
+
+    return same
 
 
 def test_odt2xml(tmp_path):
     odt2xml(TEST_DIR / "ReferenceFile.odt", tmp_path)
+    Path(TEST_DIR / "ReferenceFile.odt.extracted/Configurations2").mkdir(
+        parents=True, exist_ok=True
+    )  # empy dirs cant be tracked with git
     assert is_same(
         TEST_DIR / "ReferenceFile.odt.extracted",
         f"{tmp_path}/ReferenceFile.odt.extracted",
@@ -85,6 +83,9 @@ def test_odt2xml(tmp_path):
 def test_xml2odt(tmp_path):
     xml2odt(TEST_DIR / "ReferenceFile.odt.extracted", tmp_path / "ReCompressed.odt")
     odt2xml(tmp_path / "ReCompressed.odt", tmp_path)
+    Path(TEST_DIR / "ReferenceFile.odt.extracted/Configurations2").mkdir(
+        parents=True, exist_ok=True
+    )  # empy dirs cant be tracked with git
 
     assert is_same(
         TEST_DIR / "ReferenceFile.odt.extracted",
