@@ -37,5 +37,26 @@ To compress files in `dir/` into `new.odt`
 $ odt2xml -zf new.odt dir
 ```
 
+## Pre-commit hook
+
+**CAUTION: This likely does not respect pre-commit's philosophy of not modifying the current commit.**
+
+Add to your `.pre-commit-config.yaml`
+
+```yaml
+  - repo: https://github.com/vdbma/odt2xml
+    rev: 1.0.0
+    hooks:
+      - id: odt2xml
+        verbose: true
+        python: python3.15
+```
+
+When running, it will extract all odt files in the repo and add the extracted comment to the git tree. Files found in `Pictures/` directories AND exceeding 100 KB will be tracked with git lfs.
+
+I strongly recommend using `verbose: true` to see what is happening.
+
+See an example at [https://github.com/vdbma/test_libreoffice2git].
+
 ## Based on
 This is loosely based on https://github.com/timwiel/libreoffice2git
