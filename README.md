@@ -59,7 +59,7 @@ Add to your `.pre-commit-config.yaml`
 
 ```yaml
   - repo: https://github.com/vdbma/odt2xml
-    rev: v1.0.0
+    rev: v1.1.0
     hooks:
       - id: odt2xml
         verbose: true
