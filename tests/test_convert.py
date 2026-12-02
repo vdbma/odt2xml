@@ -52,6 +52,7 @@ def is_same(dir1, dir2):
                     f2.readlines(),
                     fromfile=file1,
                     tofile=file2,
+                    color=True,  # ty: ignore[unknown-argument]
                 )
             )
 
