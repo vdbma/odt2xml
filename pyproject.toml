@@ -1,6 +1,6 @@
 [project]
 name = "odt2xml"
-version = "0.1.0"
+dynamic = ["version"]
 description = "Add your description here"
 readme = "README.md"
 authors = [
@@ -16,11 +16,16 @@ odt2xml = "odt2xml.cli:main"
 odt2xml-pre-commit = "odt2xml.hook:main"
 
 [build-system]
-requires = ["uv_build>=0.13.10,<0.14.0"]
-build-backend = "uv_build"
+requires = ["setuptools>=80", "setuptools-scm>=8"]
+build-backend = "setuptools.build_meta"
 
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
     "ty>=1.0.0",
 ]
+
+
+[tool.vcs-versioning]
+version_scheme = "guess-next-dev"
+local_scheme = "no-local-version"
