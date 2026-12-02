@@ -1,9 +1,12 @@
+import os
 import subprocess
 from pathlib import Path
 
 from git import Repo
 
 from odt2xml.convert import odt2xml
+
+ONE_HUNDRED_KB = 1024 * 100
 
 
 def main() -> int:
@@ -20,7 +23,15 @@ def main() -> int:
 
         for file in created_files:
             relative_path = file.relative_to(root)
-            subprocess.run(f"git add {relative_path}".split(" "), check=True)
+            if (
+                str(relative_path.parent).endswith("Pictures")
+                and os.path.getsize(relative_path) > ONE_HUNDRED_KB
+            ):
+                subprocess.run(f"git lfs track {relative_path}".split(" "), check=True)
+                subprocess.run(f"git add {relative_path}".split(" "), check=True)
+                subprocess.run(f"git add {root}/.gitattributes".split(" "), check=True)
+            else:
+                subprocess.run(f"git add {relative_path}".split(" "), check=True)
 
         print(f"Extracted and staged: {odt_file.name}")
 
