@@ -1,3 +1,4 @@
+import subprocess
 from pathlib import Path
 
 from git import Repo
@@ -19,9 +20,9 @@ def main() -> int:
 
         for file in created_files:
             relative_path = file.relative_to(root)
-            repo.index.add([str(relative_path)])
+            subprocess.run(f"git add {relative_path}", check=True)
 
-            print(f"Extracted and staged: {odt_file.name}")
+        print(f"Extracted and staged: {odt_file.name}")
 
     return 0
 
