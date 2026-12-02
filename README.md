@@ -76,6 +76,12 @@ After pulling you can recompress all documents with:
 ```
 $ odt2xml-recompress-all
 ```
+or with uv
+
+```
+$ uvx --from odt2xml odt2xml-recompress-all
+```
+
 
 
 ## Based on
