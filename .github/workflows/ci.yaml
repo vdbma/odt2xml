@@ -33,7 +33,7 @@ jobs:
         python-version: ${{ matrix.python-version }}
 
     - name: Install with dependencies
-      run: uv sync
+      run: uv sync --dev
 
     - name: Type checking
       shell: bash
