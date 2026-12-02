@@ -21,7 +21,7 @@ jobs:
     needs: [build-lib]
     runs-on: ubuntu-latest
     environment:
-      name: charactergenerator
+      name: odt2xml
       url: https://pypi.org/p/odt2xml
     permissions:
       id-token: write
