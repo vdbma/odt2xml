@@ -20,7 +20,7 @@ def main() -> int:
 
         for file in created_files:
             relative_path = file.relative_to(root)
-            subprocess.run(f"git add {relative_path}", check=True)
+            subprocess.run(f"git add {relative_path}".split(" "), check=True)
 
         print(f"Extracted and staged: {odt_file.name}")
 
