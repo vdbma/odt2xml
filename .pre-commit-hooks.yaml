@@ -1,4 +1,4 @@
-- id: xml2odt
+- id: odt2xml
   name: Extract and add
   language: python
   always_run: true
