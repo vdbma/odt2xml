@@ -34,7 +34,7 @@ $ odt2xml -xf file.odt dir
 
 To compress files in `dir/` into `new.odt`
 ```
-$ odt2xml -xf new.odt dir
+$ odt2xml -zf new.odt dir
 ```
 
 ## Based on
