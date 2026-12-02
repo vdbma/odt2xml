@@ -2,7 +2,7 @@
   name: Extract and add
   language: python
   always_run: true
-  entry: odt2xml
+  entry: odt2xml-pre-commit
   description: Extracts odt file and add it to git
-  files: (\.odt)$
+  pass_filenames: false
   language_version: python3.15
